@@ -1,0 +1,1524 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rocíos Áuricos — Paula Anabella Terapias</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════
+   VARIABLES & RESET
+═══════════════════════════════════════════════ */
+:root {
+  --cream:   #faf6ee;
+  --cream2:  #f2ede2;
+  --forest:  #1d3a2b;
+  --forest2: #2c5240;
+  --sage:    #7a9e88;
+  --gold:    #c8952a;
+  --gold2:   #e6b84a;
+  --blush:   #e8c9a8;
+  --brown:   #6b4c2a;
+  --text:    #2a2016;
+  --muted:   #7a6e5e;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--cream);
+  color: var(--text);
+  font-family: 'Jost', sans-serif;
+  font-weight: 300;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* ── Grain overlay ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: .4;
+}
+
+/* ═══════════════════════════════════════════════
+   TYPOGRAPHY
+═══════════════════════════════════════════════ */
+h1, h2, h3, .serif { font-family: 'Cormorant Garamond', serif; }
+
+.display {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.eyebrow {
+  font-family: 'Jost', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+/* ═══════════════════════════════════════════════
+   NAV
+═══════════════════════════════════════════════ */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 20px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(to bottom, rgba(250,246,238,0.95), transparent);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.nav-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.05rem;
+  font-weight: 400;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--forest);
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color .2s;
+}
+.nav-links a:hover { color: var(--forest); }
+
+.nav-cta {
+  background: var(--forest);
+  color: var(--cream) !important;
+  padding: 9px 22px;
+  border-radius: 2px;
+  transition: background .2s !important;
+}
+.nav-cta:hover { background: var(--forest2) !important; color: var(--cream) !important; }
+
+/* ═══════════════════════════════════════════════
+   HERO
+═══════════════════════════════════════════════ */
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 120px 60px 80px 80px;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-right {
+  background: var(--forest);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Botanical background for hero right */
+.hero-right::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 60% 40%, rgba(200,149,42,0.18), transparent 60%),
+    radial-gradient(ellipse 50% 70% at 20% 80%, rgba(122,158,136,0.2), transparent 50%);
+}
+
+/* Floating particles (mist effect) */
+.mist-particles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.mist-dot {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(200,149,42,0.35);
+  animation: floatMist linear infinite;
+  filter: blur(1px);
+}
+
+@keyframes floatMist {
+  0%   { transform: translateY(0)    translateX(0)    scale(1);   opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 0.7; }
+  100% { transform: translateY(-60px) translateX(20px) scale(1.4); opacity: 0; }
+}
+
+/* Big decorative circle */
+.hero-circle {
+  width: min(55vw, 420px);
+  height: min(55vw, 420px);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, rgba(200,149,42,0.22), rgba(29,58,43,0.8) 65%);
+  border: 1px solid rgba(200,149,42,0.3);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.hero-circle::after {
+  content: '';
+  position: absolute;
+  inset: 18px;
+  border-radius: 50%;
+  border: 1px solid rgba(200,149,42,0.15);
+}
+
+.hero-circle-inner {
+  text-align: center;
+  position: relative;
+  z-index: 2;
+  padding: 30px;
+}
+
+.hero-circle-glyph {
+  font-size: clamp(3rem, 8vw, 6rem);
+  line-height: 1;
+  display: block;
+  animation: slowSpin 30s linear infinite;
+  transform-origin: center;
+  filter: drop-shadow(0 0 20px rgba(200,149,42,0.5));
+}
+
+@keyframes slowSpin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.hero-circle-label {
+  margin-top: 12px;
+  font-family: 'Jost', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: rgba(200,149,42,0.8);
+}
+
+/* Hero text */
+.hero-eyebrow { margin-bottom: 18px; }
+
+.hero-title {
+  font-size: clamp(3rem, 6vw, 5.2rem);
+  font-weight: 300;
+  color: var(--forest);
+  margin-bottom: 10px;
+}
+
+.hero-title em {
+  font-style: italic;
+  color: var(--gold);
+}
+
+.hero-subtitle {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.1rem, 2.5vw, 1.55rem);
+  font-weight: 300;
+  font-style: italic;
+  color: var(--brown);
+  margin-bottom: 32px;
+}
+
+.hero-desc {
+  font-size: 0.92rem;
+  color: var(--muted);
+  max-width: 400px;
+  line-height: 1.8;
+  margin-bottom: 44px;
+}
+
+/* Divider line */
+.hero-divider {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 40px;
+}
+.hero-divider::before, .hero-divider::after {
+  content: '';
+  flex: 1;
+  max-width: 60px;
+  height: 1px;
+  background: var(--gold);
+  opacity: 0.4;
+}
+.hero-divider span {
+  font-size: 1.2rem;
+  color: var(--gold);
+  opacity: 0.7;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 32px;
+  font-family: 'Jost', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: all .25s;
+  cursor: pointer;
+  border: none;
+}
+
+.btn-primary {
+  background: var(--forest);
+  color: var(--cream);
+  border-radius: 2px;
+}
+.btn-primary:hover {
+  background: var(--forest2);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(29,58,43,0.3);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--forest);
+  border: 1px solid rgba(29,58,43,0.35);
+  border-radius: 2px;
+}
+.btn-outline:hover {
+  background: var(--forest);
+  color: var(--cream);
+}
+
+.hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+
+/* ── Scroll cue ── */
+.scroll-cue {
+  position: absolute;
+  bottom: 36px;
+  left: 80px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.scroll-line {
+  width: 40px;
+  height: 1px;
+  background: var(--muted);
+  position: relative;
+  overflow: hidden;
+}
+.scroll-line::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: var(--gold);
+  animation: scrollLine 2s ease-in-out infinite;
+}
+@keyframes scrollLine {
+  0%   { left: -100%; }
+  50%  { left: 100%; }
+  100% { left: 100%; }
+}
+
+/* ═══════════════════════════════════════════════
+   INTRO BAND
+═══════════════════════════════════════════════ */
+.intro-band {
+  background: var(--forest);
+  padding: 60px 80px;
+  display: flex;
+  align-items: center;
+  gap: 60px;
+  position: relative;
+  overflow: hidden;
+}
+
+.intro-band::after {
+  content: '✦';
+  position: absolute;
+  right: 80px;
+  font-size: 8rem;
+  color: rgba(200,149,42,0.08);
+  font-family: 'Cormorant Garamond', serif;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.intro-band blockquote {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.3rem, 3vw, 1.9rem);
+  font-weight: 300;
+  font-style: italic;
+  color: var(--cream);
+  line-height: 1.5;
+  border-left: 2px solid var(--gold);
+  padding-left: 30px;
+  max-width: 700px;
+}
+
+.intro-band cite {
+  display: block;
+  margin-top: 14px;
+  font-style: normal;
+  font-size: 0.75rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-family: 'Jost', sans-serif;
+}
+
+/* ═══════════════════════════════════════════════
+   SECTION BASE
+═══════════════════════════════════════════════ */
+section { padding: 100px 80px; }
+
+.section-header {
+  margin-bottom: 64px;
+}
+
+.section-title {
+  font-size: clamp(2.2rem, 4.5vw, 3.5rem);
+  font-weight: 300;
+  color: var(--forest);
+  line-height: 1.1;
+  margin-top: 12px;
+}
+
+/* ═══════════════════════════════════════════════
+   QUÉ SON — explicación
+═══════════════════════════════════════════════ */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.about-visual {
+  position: relative;
+}
+
+.about-card {
+  background: var(--forest);
+  border-radius: 4px;
+  padding: 56px 48px;
+  position: relative;
+  overflow: hidden;
+}
+
+.about-card::before {
+  content: '';
+  position: absolute;
+  top: -40px;
+  right: -40px;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(200,149,42,0.2), transparent 70%);
+}
+
+.about-card-number {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 5rem;
+  font-weight: 300;
+  color: rgba(200,149,42,0.2);
+  line-height: 1;
+  display: block;
+  margin-bottom: -10px;
+}
+
+.about-card-label {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem;
+  font-weight: 400;
+  color: var(--cream);
+  margin-bottom: 12px;
+}
+
+.about-card-desc {
+  font-size: 0.87rem;
+  color: rgba(250,246,238,0.6);
+  line-height: 1.8;
+}
+
+.about-cards-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.about-text h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  font-weight: 400;
+  color: var(--forest);
+  margin-bottom: 20px;
+  line-height: 1.3;
+}
+
+.about-text p {
+  font-size: 0.92rem;
+  color: var(--muted);
+  margin-bottom: 18px;
+  line-height: 1.85;
+}
+
+.ingredients-list {
+  list-style: none;
+  margin-top: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ingredients-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 0.87rem;
+  color: var(--text);
+}
+
+.ingredients-list li::before {
+  content: '◆';
+  color: var(--gold);
+  font-size: 0.5rem;
+  margin-top: 6px;
+  flex-shrink: 0;
+}
+
+/* ═══════════════════════════════════════════════
+   BENEFICIOS
+═══════════════════════════════════════════════ */
+.beneficios {
+  background: var(--cream2);
+}
+
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  background: rgba(29,58,43,0.08);
+  border: 1px solid rgba(29,58,43,0.08);
+}
+
+.benefit-cell {
+  background: var(--cream2);
+  padding: 44px 36px;
+  position: relative;
+  transition: background .3s;
+}
+
+.benefit-cell:hover {
+  background: var(--cream);
+}
+
+.benefit-cell:hover .benefit-icon { transform: scale(1.15); }
+
+.benefit-icon {
+  font-size: 2rem;
+  display: block;
+  margin-bottom: 18px;
+  transition: transform .25s;
+}
+
+.benefit-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--forest);
+  margin-bottom: 10px;
+}
+
+.benefit-desc {
+  font-size: 0.84rem;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+/* ═══════════════════════════════════════════════
+   PRODUCTOS
+═══════════════════════════════════════════════ */
+.productos { background: var(--forest); }
+
+.productos .section-title,
+.productos .eyebrow { color: rgba(250,246,238,0.9); }
+.productos .eyebrow { color: var(--gold); }
+
+.products-scroll {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-top: 56px;
+}
+
+.product-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(200,149,42,0.2);
+  border-radius: 3px;
+  padding: 36px 28px 32px;
+  position: relative;
+  overflow: hidden;
+  transition: background .3s, border-color .3s, transform .3s;
+  cursor: default;
+}
+
+.product-card::before {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--gold2);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .35s cubic-bezier(.4,0,.2,1);
+}
+
+.product-card:hover {
+  background: rgba(255,255,255,0.07);
+  border-color: rgba(200,149,42,0.45);
+  transform: translateY(-4px);
+}
+.product-card:hover::before { transform: scaleX(1); }
+
+.product-emoji {
+  font-size: 2rem;
+  display: block;
+  margin-bottom: 20px;
+}
+
+.product-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.35rem;
+  font-weight: 400;
+  color: var(--cream);
+  margin-bottom: 8px;
+}
+
+.product-tag {
+  display: inline-block;
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  background: rgba(200,149,42,0.12);
+  border: 1px solid rgba(200,149,42,0.25);
+  padding: 3px 10px;
+  border-radius: 2px;
+  margin-bottom: 16px;
+}
+
+.product-desc {
+  font-size: 0.82rem;
+  color: rgba(250,246,238,0.55);
+  line-height: 1.8;
+}
+
+/* ═══════════════════════════════════════════════
+   CÓMO USAR
+═══════════════════════════════════════════════ */
+.como-usar { position: relative; }
+
+.steps-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 80px;
+  align-items: start;
+}
+
+.steps-visual {
+  position: sticky;
+  top: 120px;
+}
+
+.steps-big-number {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 12rem;
+  font-weight: 300;
+  line-height: 1;
+  color: var(--cream2);
+  margin-bottom: -40px;
+  display: block;
+  user-select: none;
+}
+
+.steps-visual-box {
+  background: var(--sage);
+  padding: 48px 44px;
+  position: relative;
+}
+
+.steps-visual-box h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem;
+  font-weight: 300;
+  font-style: italic;
+  color: var(--cream);
+  line-height: 1.4;
+  margin-bottom: 16px;
+}
+
+.steps-visual-box p {
+  font-size: 0.82rem;
+  color: rgba(250,246,238,0.75);
+  line-height: 1.8;
+}
+
+.steps-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  counter-reset: steps;
+}
+
+.step-item {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 24px;
+  padding: 28px 0;
+  border-bottom: 1px solid rgba(29,58,43,0.1);
+}
+
+.step-item:first-child { border-top: 1px solid rgba(29,58,43,0.1); }
+
+.step-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.5rem;
+  font-weight: 300;
+  color: var(--gold);
+  line-height: 1;
+  padding-top: 4px;
+}
+
+.step-content h4 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--forest);
+  margin-bottom: 6px;
+}
+
+.step-content p {
+  font-size: 0.85rem;
+  color: var(--muted);
+  line-height: 1.75;
+}
+
+/* ═══════════════════════════════════════════════
+   SOBRE PAULA
+═══════════════════════════════════════════════ */
+.sobre-paula {
+  background: var(--cream2);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  padding: 0;
+}
+
+.paula-visual {
+  background: var(--forest2);
+  padding: 100px 70px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.paula-visual::after {
+  content: '';
+  position: absolute;
+  bottom: -60px;
+  right: -60px;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(200,149,42,0.15), transparent 70%);
+}
+
+.paula-avatar {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold), var(--blush));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  margin-bottom: 32px;
+  position: relative;
+  z-index: 1;
+}
+
+.paula-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.5rem;
+  font-weight: 300;
+  color: var(--cream);
+  line-height: 1.1;
+  margin-bottom: 8px;
+  position: relative;
+  z-index: 1;
+}
+
+.paula-title-tag {
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold);
+  position: relative;
+  z-index: 1;
+}
+
+.paula-credentials {
+  margin-top: 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  position: relative;
+  z-index: 1;
+}
+
+.credential {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.82rem;
+  color: rgba(250,246,238,0.7);
+}
+
+.credential::before {
+  content: '✓';
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(200,149,42,0.2);
+  color: var(--gold);
+  font-size: 0.65rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.paula-text {
+  padding: 100px 70px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.paula-text h2 {
+  font-size: clamp(1.8rem, 3vw, 2.8rem);
+  font-weight: 300;
+  color: var(--forest);
+  margin-bottom: 24px;
+  line-height: 1.2;
+}
+
+.paula-text p {
+  font-size: 0.92rem;
+  color: var(--muted);
+  margin-bottom: 18px;
+  line-height: 1.85;
+}
+
+/* ═══════════════════════════════════════════════
+   TESTIMONIOS
+═══════════════════════════════════════════════ */
+.testimonios {
+  text-align: center;
+}
+
+.testimonios-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 56px;
+}
+
+.testimonio {
+  background: white;
+  border-radius: 3px;
+  padding: 40px 32px;
+  text-align: left;
+  position: relative;
+  box-shadow: 0 2px 20px rgba(29,58,43,0.06);
+  transition: transform .25s, box-shadow .25s;
+}
+
+.testimonio:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 40px rgba(29,58,43,0.1);
+}
+
+.stars {
+  color: var(--gold2);
+  font-size: 0.85rem;
+  letter-spacing: 3px;
+  margin-bottom: 18px;
+}
+
+.testimonio blockquote {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.05rem;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--forest);
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.testimonio cite {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-style: normal;
+}
+
+.cite-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--cream2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+
+.cite-name {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--forest);
+  display: block;
+  letter-spacing: 0.05em;
+}
+
+.cite-loc {
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+/* ═══════════════════════════════════════════════
+   CTA FINAL
+═══════════════════════════════════════════════ */
+.cta-final {
+  background: var(--forest);
+  text-align: center;
+  padding: 120px 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-final::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(200,149,42,0.12), transparent 65%);
+}
+
+.cta-final .eyebrow { position: relative; z-index: 1; margin-bottom: 20px; }
+
+.cta-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 300;
+  color: var(--cream);
+  line-height: 1.05;
+  margin-bottom: 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.cta-title em { font-style: italic; color: var(--gold2); }
+
+.cta-desc {
+  font-size: 0.95rem;
+  color: rgba(250,246,238,0.55);
+  max-width: 480px;
+  margin: 0 auto 44px;
+  line-height: 1.8;
+  position: relative;
+  z-index: 1;
+}
+
+.btn-wa {
+  background: #25D366;
+  color: white;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 36px;
+  border-radius: 2px;
+  font-family: 'Jost', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-decoration: none;
+  position: relative;
+  z-index: 1;
+  transition: transform .2s, box-shadow .2s;
+}
+.btn-wa:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(37,211,102,0.35);
+}
+
+.btn-wa-icon { font-size: 1.1rem; }
+
+/* ═══════════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════════ */
+footer {
+  background: #0f1f18;
+  padding: 50px 80px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+footer .logo-f {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(250,246,238,0.6);
+  text-decoration: none;
+}
+
+footer .footer-tagline {
+  font-size: 0.72rem;
+  color: rgba(250,246,238,0.3);
+  letter-spacing: 0.15em;
+}
+
+.footer-links {
+  display: flex;
+  gap: 28px;
+  list-style: none;
+}
+
+.footer-links a {
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(250,246,238,0.35);
+  text-decoration: none;
+  transition: color .2s;
+}
+.footer-links a:hover { color: var(--gold); }
+
+/* ═══════════════════════════════════════════════
+   ANIMATIONS — page load stagger
+═══════════════════════════════════════════════ */
+.fade-up {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity .75s ease, transform .75s ease;
+}
+.fade-up.visible {
+  opacity: 1;
+  transform: none;
+}
+
+.fade-up:nth-child(1) { transition-delay: 0s; }
+.fade-up:nth-child(2) { transition-delay: .1s; }
+.fade-up:nth-child(3) { transition-delay: .2s; }
+.fade-up:nth-child(4) { transition-delay: .3s; }
+
+/* ═══════════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════════ */
+@media (max-width: 900px) {
+  nav { padding: 16px 24px; }
+  .nav-links { display: none; }
+
+  .hero { grid-template-columns: 1fr; min-height: auto; }
+  .hero-left  { padding: 100px 28px 60px; order: 2; }
+  .hero-right { min-height: 320px; order: 1; }
+  .scroll-cue { display: none; }
+
+  section { padding: 70px 28px; }
+
+  .intro-band { padding: 50px 28px; flex-direction: column; gap: 28px; }
+  .intro-band::after { display: none; }
+
+  .about-grid  { grid-template-columns: 1fr; gap: 40px; }
+  .benefits-grid { grid-template-columns: 1fr; gap: 2px; }
+  .products-scroll { grid-template-columns: 1fr 1fr; }
+  .steps-layout { grid-template-columns: 1fr; gap: 40px; }
+  .steps-visual { position: static; }
+  .steps-big-number { font-size: 6rem; }
+
+  .sobre-paula { grid-template-columns: 1fr; }
+  .paula-visual { padding: 60px 28px; }
+  .paula-text   { padding: 60px 28px; }
+
+  .testimonios-grid { grid-template-columns: 1fr; }
+  .cta-final { padding: 80px 28px; }
+  footer { flex-direction: column; padding: 40px 28px; }
+}
+
+@media (max-width: 520px) {
+  .hero-title { font-size: 2.6rem; }
+  .products-scroll { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══ NAV ══ -->
+<nav>
+  <a href="#" class="nav-logo">Rocíos Áuricos</a>
+  <ul class="nav-links">
+    <li><a href="#que-son">¿Qué son?</a></li>
+    <li><a href="#beneficios">Beneficios</a></li>
+    <li><a href="#productos">Productos</a></li>
+    <li><a href="#sobre-paula">Paula</a></li>
+    <li><a href="https://wa.me/5491100000000" class="nav-cta">Consultar</a></li>
+  </ul>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+
+  <div class="hero-left">
+    <span class="eyebrow hero-eyebrow">Terapias Holísticas · Paula Anabella</span>
+
+    <h1 class="display hero-title">
+      Rocíos<br><em>Áuricos</em>
+    </h1>
+
+    <p class="hero-subtitle">Neblinas sagradas para el alma</p>
+
+    <div class="hero-divider"><span>✦</span></div>
+
+    <p class="hero-desc">
+      Sprays vibratorios elaborados con flores, aceites esenciales y agua energizada,
+      diseñados para armonizar el campo áurico, elevar la frecuencia y acompañar
+      cada proceso de sanación.
+    </p>
+
+    <div class="hero-btns">
+      <a href="#productos" class="btn btn-primary">Ver colección →</a>
+      <a href="#que-son" class="btn btn-outline">¿Qué son?</a>
+    </div>
+
+    <div class="scroll-cue">
+      <div class="scroll-line"></div>
+      Descubrí más
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <!-- Partículas de niebla -->
+    <div class="mist-particles" id="mistParticles"></div>
+
+    <div class="hero-circle">
+      <div class="hero-circle-inner">
+        <span class="hero-circle-glyph">☽</span>
+        <span class="hero-circle-label">Energía · Armonía · Luz</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ BANDA INTRO ══ -->
+<div class="intro-band">
+  <blockquote>
+    "Cada rocío es una oración en forma de niebla.<br>
+    Un portal aromático que recuerda al alma su origen luminoso."
+    <cite>— Paula Anabella</cite>
+  </blockquote>
+</div>
+
+<!-- ══ QUÉ SON ══ -->
+<section id="que-son">
+  <div class="section-header fade-up">
+    <span class="eyebrow">Conocé más</span>
+    <h2 class="section-title">¿Qué son los<br>Rocíos Áuricos?</h2>
+  </div>
+
+  <div class="about-grid">
+    <div class="about-cards-stack">
+      <div class="about-card fade-up">
+        <span class="about-card-number">01</span>
+        <div class="about-card-label">Esencias florales</div>
+        <p class="about-card-desc">Preparados con esencias de flores de Bach y australianas que trabajan sobre los patrones emocionales del campo energético.</p>
+      </div>
+      <div class="about-card fade-up">
+        <span class="about-card-number">02</span>
+        <div class="about-card-label">Aceites esenciales puros</div>
+        <p class="about-card-desc">Aceites de plantas sagradas seleccionados por su vibración elevada: lavanda, rosa de damasco, incienso, mirra y más.</p>
+      </div>
+      <div class="about-card fade-up">
+        <span class="about-card-number">03</span>
+        <div class="about-card-label">Agua estructurada</div>
+        <p class="about-card-desc">Agua cargada con cristales, luna llena y reiki, que actúa como vehículo amplificador de las propiedades vibratorias.</p>
+      </div>
+    </div>
+
+    <div class="about-text fade-up">
+      <h3>Una herramienta de sanación que lleva el bienestar al campo invisible</h3>
+      <p>
+        Los Rocíos Áuricos son formulaciones vibratorias en base acuosa que, al ser nebulizadas
+        en el entorno o sobre el cuerpo, interactúan directamente con el campo áurico —
+        el manto energético que rodea y penetra todo nuestro ser.
+      </p>
+      <p>
+        Cada fórmula es elaborada artesanalmente, con intención consciente y bajo protocolos
+        de terapias complementarias. Son el complemento perfecto para meditaciones,
+        rituales de inicio y cierre del día, limpiezas energéticas del hogar o simplemente
+        como ancla de presencia en momentos de estrés.
+      </p>
+
+      <ul class="ingredients-list">
+        <li>Sin alcohol ni conservantes sintéticos</li>
+        <li>Elaboración artesanal con intención consciente</li>
+        <li>Formulaciones únicas para distintos estados y propósitos</li>
+        <li>Aptos para adultos, niños y mascotas</li>
+        <li>Certificado de terapias complementarias</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ══ BENEFICIOS ══ -->
+<section id="beneficios" class="beneficios">
+  <div class="section-header fade-up">
+    <span class="eyebrow">Por qué usarlos</span>
+    <h2 class="section-title">Beneficios para<br>el cuerpo y el alma</h2>
+  </div>
+
+  <div class="benefits-grid">
+    <div class="benefit-cell fade-up">
+      <span class="benefit-icon">🌿</span>
+      <div class="benefit-title">Limpieza áurica</div>
+      <p class="benefit-desc">Disuelven las energías densas acumuladas en el campo electromagnético personal, restaurando la luminosidad natural del aura.</p>
+    </div>
+    <div class="benefit-cell fade-up">
+      <span class="benefit-icon">✨</span>
+      <div class="benefit-title">Elevación vibracional</div>
+      <p class="benefit-desc">Elevan la frecuencia base del campo energético, favoreciendo estados de calma, claridad mental y bienestar sostenido.</p>
+    </div>
+    <div class="benefit-cell fade-up">
+      <span class="benefit-icon">🧘</span>
+      <div class="benefit-title">Apoyo emocional</div>
+      <p class="benefit-desc">Las esencias florales trabajan sobre patrones emocionales repetitivos, ayudando en procesos de ansiedad, tristeza o bloqueo.</p>
+    </div>
+    <div class="benefit-cell fade-up">
+      <span class="benefit-icon">🏠</span>
+      <div class="benefit-title">Purificación del espacio</div>
+      <p class="benefit-desc">Transmutan la energía estancada en hogares, consultorios y lugares de trabajo, creando ambientes armónicos y propicios.</p>
+    </div>
+    <div class="benefit-cell fade-up">
+      <span class="benefit-icon">💆</span>
+      <div class="benefit-title">Potencia otras terapias</div>
+      <p class="benefit-desc">Funcionan como amplificadores en sesiones de reiki, constelaciones familiares, meditación guiada y otras prácticas holísticas.</p>
+    </div>
+    <div class="benefit-cell fade-up">
+      <span class="benefit-icon">🌙</span>
+      <div class="benefit-title">Rituales nocturnos</div>
+      <p class="benefit-desc">El uso antes de dormir facilita la transición a estados alfa, protege el sueño y favorece sueños lúcidos y reparadores.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PRODUCTOS ══ -->
+<section id="productos" class="productos">
+  <div class="section-header fade-up">
+    <span class="eyebrow">La colección</span>
+    <h2 class="section-title" style="color:var(--cream)">Formulaciones<br>para cada momento</h2>
+  </div>
+
+  <div class="products-scroll">
+    <div class="product-card fade-up">
+      <span class="product-emoji">🌕</span>
+      <div class="product-name">Luna Llena</div>
+      <span class="product-tag">Liberación</span>
+      <p class="product-desc">Para soltar lo que ya no sirve. Rosa de damasco, incienso y selenita. Ideal para rituales de luna llena.</p>
+    </div>
+    <div class="product-card fade-up">
+      <span class="product-emoji">🔮</span>
+      <div class="product-name">Protección Áurica</div>
+      <span class="product-tag">Escudo energético</span>
+      <p class="product-desc">Turmalina negra, mirra y raíz de vetiver. Sella el campo áurico ante ambientes de alta carga energética.</p>
+    </div>
+    <div class="product-card fade-up">
+      <span class="product-emoji">💚</span>
+      <div class="product-name">Corazón Abierto</div>
+      <span class="product-tag">Amor · Perdón</span>
+      <p class="product-desc">Rosa cuarzo, flor de cerezo y bergamota. Trabaja el chakra cardíaco, suaviza el dolor y abre a la compasión.</p>
+    </div>
+    <div class="product-card fade-up">
+      <span class="product-emoji">☀️</span>
+      <div class="product-name">Claridad Solar</div>
+      <span class="product-tag">Enfoque · Poder</span>
+      <p class="product-desc">Limón, naranja dulce y citrino. Activa el plexo solar y la confianza personal. Perfecto para iniciar el día.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CÓMO USAR ══ -->
+<section id="como-usar" class="como-usar">
+  <div class="steps-layout">
+    <div class="steps-visual">
+      <span class="steps-big-number">✦</span>
+      <div class="steps-visual-box">
+        <h3>"Cada aplicación es un acto de amor propio."</h3>
+        <p>Los Rocíos Áuricos no requieren preparación especial ni conocimientos previos. Solo intención y presencia.</p>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-header fade-up">
+        <span class="eyebrow">Modo de uso</span>
+        <h2 class="section-title">Cómo usar<br>tu Rocío</h2>
+      </div>
+
+      <div class="steps-list">
+        <div class="step-item fade-up">
+          <span class="step-num">1</span>
+          <div class="step-content">
+            <h4>Tomá el frasco con ambas manos</h4>
+            <p>Conectá con tu intención. Respirá profundo y enunciá (en silencio o en voz alta) el propósito de esa aplicación.</p>
+          </div>
+        </div>
+        <div class="step-item fade-up">
+          <span class="step-num">2</span>
+          <div class="step-content">
+            <h4>Nebulizá a 30 cm de distancia</h4>
+            <p>Sobre la cabeza y el cuerpo, de arriba hacia abajo, o en el espacio a tu alrededor formando una nube de neblina.</p>
+          </div>
+        </div>
+        <div class="step-item fade-up">
+          <span class="step-num">3</span>
+          <div class="step-content">
+            <h4>Dejá que caiga sobre vos</h4>
+            <p>Pasá las manos por el campo energético desde la cabeza hacia los pies, expandiendo la energía del rocío.</p>
+          </div>
+        </div>
+        <div class="step-item fade-up">
+          <span class="step-num">4</span>
+          <div class="step-content">
+            <h4>Permanecé en silencio unos instantes</h4>
+            <p>Observá las sensaciones. Los efectos son inmediatos a nivel sensorial y progresivos a nivel energético.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SOBRE PAULA ══ -->
+<section id="sobre-paula" class="sobre-paula">
+  <div class="paula-visual">
+    <div class="paula-avatar">🌿</div>
+    <h2 class="paula-name">Paula<br>Anabella</h2>
+    <span class="paula-title-tag">Terapeuta Holística</span>
+
+    <div class="paula-credentials">
+      <div class="credential">Reiki Usui — Nivel Maestro</div>
+      <div class="credential">Florales de Bach certificada</div>
+      <div class="credential">Aromaterapia clínica</div>
+      <div class="credential">Constelaciones familiares</div>
+      <div class="credential">+10 años de práctica</div>
+    </div>
+  </div>
+
+  <div class="paula-text">
+    <span class="eyebrow" style="margin-bottom:16px;display:block">Quién está detrás</span>
+    <h2 class="section-title">Una terapeuta que<br>formula con el corazón</h2>
+    <p>
+      Soy Paula Anabella, terapeuta holística con más de una década de experiencia
+      acompañando procesos de sanación profunda. Mi camino empezó con el reiki,
+      y fue ampliándose hacia la aromaterapia, las esencias florales y la
+      radiestesia aplicada a la formulación vibracional.
+    </p>
+    <p>
+      Cada Rocío Áurico nace de una combinación de conocimiento técnico y
+      escucha intuitiva. Antes de formular, me conecto con la energía del
+      propósito. Trabajo en pequeños lotes para garantizar la calidad y la
+      intención en cada frasco.
+    </p>
+    <p>
+      Si estás buscando una herramienta de bienestar energético que sea
+      simple, efectiva y hecha con amor, estás en el lugar correcto.
+    </p>
+    <div style="margin-top:36px">
+      <a href="https://wa.me/5491100000000" class="btn btn-primary">Hablemos por WhatsApp →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TESTIMONIOS ══ -->
+<section class="testimonios">
+  <div class="section-header fade-up" style="text-align:center">
+    <span class="eyebrow">Voces que confían</span>
+    <h2 class="section-title">Lo que dicen<br>quienes los usan</h2>
+  </div>
+
+  <div class="testimonios-grid">
+    <div class="testimonio fade-up">
+      <div class="stars">★★★★★</div>
+      <blockquote>"Desde que uso el Rocío Luna Llena en mis noches de luna, mis rituales cambiaron completamente. La energía es increíble, como si el ambiente se iluminara."</blockquote>
+      <cite>
+        <span class="cite-avatar">🌸</span>
+        <span>
+          <span class="cite-name">Valentina R.</span>
+          <span class="cite-loc">Buenos Aires</span>
+        </span>
+      </cite>
+    </div>
+
+    <div class="testimonio fade-up">
+      <div class="stars">★★★★★</div>
+      <blockquote>"Trabajo en una oficina con mucha tensión. Desde que tengo el de Protección Áurica en mi escritorio, el día fluye diferente. Mis compañeros me preguntan qué olor es."</blockquote>
+      <cite>
+        <span class="cite-avatar">💼</span>
+        <span>
+          <span class="cite-name">Marcelo F.</span>
+          <span class="cite-loc">Córdoba</span>
+        </span>
+      </cite>
+    </div>
+
+    <div class="testimonio fade-up">
+      <div class="stars">★★★★★</div>
+      <blockquote>"Paula lo explica todo con tanta claridad y amor. Los rocíos que me preparó para el proceso que estaba viviendo fueron un sostén hermoso. Los recomiendo siempre."</blockquote>
+      <cite>
+        <span class="cite-avatar">✨</span>
+        <span>
+          <span class="cite-name">Sofía M.</span>
+          <span class="cite-loc">Mendoza</span>
+        </span>
+      </cite>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CTA FINAL ══ -->
+<section class="cta-final">
+  <span class="eyebrow">Comenzá hoy</span>
+  <h2 class="cta-title">Tu campo áurico<br><em>merece cuidado</em></h2>
+  <p class="cta-desc">Consultá por tu Rocío personalizado o elegí uno de la colección. Paula te acompaña en la elección.</p>
+  <a href="https://wa.me/5491100000000?text=Hola%20Paula!%20Me%20interesa%20conocer%20más%20sobre%20los%20Rocíos%20Áuricos%20🌿" class="btn-wa" target="_blank">
+    <span class="btn-wa-icon">💬</span>
+    Escribir por WhatsApp
+  </a>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <a href="#" class="logo-f">Rocíos Áuricos · Paula Anabella</a>
+  <span class="footer-tagline">Terapias Holísticas · Formulaciones vibratorias artesanales</span>
+  <ul class="footer-links">
+    <li><a href="#que-son">¿Qué son?</a></li>
+    <li><a href="#productos">Colección</a></li>
+    <li><a href="#sobre-paula">Paula</a></li>
+    <li><a href="https://wa.me/5491100000000">Contacto</a></li>
+  </ul>
+</footer>
+
+<script>
+// ── Mist particles ──────────────────────────────────────
+(function() {
+  const container = document.getElementById('mistParticles');
+  if (!container) return;
+  for (let i = 0; i < 22; i++) {
+    const dot = document.createElement('div');
+    dot.className = 'mist-dot';
+    const size = Math.random() * 5 + 3;
+    dot.style.cssText = `
+      width:${size}px; height:${size}px;
+      left:${Math.random() * 100}%;
+      bottom:${Math.random() * 30}%;
+      animation-duration:${Math.random() * 5 + 4}s;
+      animation-delay:${Math.random() * 6}s;
+      opacity:0;
+    `;
+    container.appendChild(dot);
+  }
+})();
+
+// ── Scroll reveal ──────────────────────────────────────
+(function() {
+  const els = document.querySelectorAll('.fade-up');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  els.forEach(el => obs.observe(el));
+
+  // Hero elements visible immediately
+  document.querySelectorAll('.hero .fade-up').forEach(el => el.classList.add('visible'));
+})();
+
+// ── Smooth nav shrink ──────────────────────────────────
+window.addEventListener('scroll', () => {
+  const nav = document.querySelector('nav');
+  nav.style.padding = window.scrollY > 60 ? '12px 40px' : '20px 40px';
+  nav.style.boxShadow = window.scrollY > 60 ? '0 2px 20px rgba(29,58,43,0.08)' : '';
+  nav.style.transition = 'padding .3s, box-shadow .3s';
+}, { passive: true });
+</script>
+</body>
+</html>
